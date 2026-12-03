@@ -39,3 +39,12 @@ export function demoEvents() {
   ]
   return seq.map((e, i) => ({ ...e, ts: t - (seq.length - i) * 60000 }))
 }
+
+// match % for EVERY movie (same scoring idea as recommendations); null when there is no activity yet
+export function matchScores(ev) {
+  if (ev.length < 3) return null // too little activity for a believable match %
+  const a = analyze(ev), g = Object.fromEntries(a.genres), l = Object.fromEntries(a.langs)
+  const raw = MOVIES.map(m => [m.id, m.genres.reduce((x, k) => x + (g[k] || 0), 0) + (l[m.lang] || 0) * 0.5 + m.rating * 0.1])
+  const max = Math.max(...raw.map(r => r[1])) || 1
+  return Object.fromEntries(raw.map(([id, s]) => [id, Math.max(52, Math.min(98, Math.round((s / max) * 98)))]))
+}

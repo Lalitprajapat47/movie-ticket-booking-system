@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react'
 const W = '#fff', Y = '#ffd166'
 const ART = {
   1: () => <>
@@ -72,8 +73,31 @@ const ART = {
     {[25, 60, 95, 130, 165].map(x => <line key={x} x1={x} x2={x} y1="190" y2="300" stroke={W} opacity=".12" />)}
   </>,
 }
+// Typographic poster used when a movie has no verified poster image yet
+function Fallback({ m }) {
+  const [a, b] = m.bg.match(/#[0-9a-f]{6}/gi), id = 'f' + m.id, title = m.originalTitle || m.title
+  const lines = []; title.split(/\s+/).forEach(w => { const last = lines[lines.length - 1]; if (last && (last + ' ' + w).length <= 12) lines[lines.length - 1] = last + ' ' + w; else lines.push(w) })
+  const L = lines.slice(0, 4), size = Math.max(13, Math.min(24, 176 / (Math.max(...L.map(x => x.length)) * 0.6)))
+  return (
+    <svg className="art fbk" viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label={`${m.title} (poster coming soon)`}>
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={a} /><stop offset="1" stopColor={b} /></linearGradient>
+        <linearGradient id={id + 'f'} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity=".8" /></linearGradient>
+      </defs>
+      <rect width="200" height="300" fill={`url(#${id})`} />
+      <text x="100" y="190" textAnchor="middle" fontSize="210" fontWeight="700" fill="#fff" opacity=".1" fontFamily="'Space Grotesk',Inter,sans-serif">{title[0]}</text>
+      {[0, 1, 2, 3, 4, 5, 6, 7].map(k => <rect key={k} x={12 + k * 24} y="12" width="12" height="7" rx="2" fill="#fff" opacity=".22" />)}
+      <rect y="120" width="200" height="180" fill={`url(#${id}f)`} />
+      {L.map((t, k) => <text key={k} x="14" y={300 - 50 - (L.length - 1 - k) * (size + 3)} fontSize={size} fontWeight="700" fill="#fff" fontFamily="'Space Grotesk',Inter,sans-serif" letterSpacing="-.5">{t}</text>)}
+      <text x="14" y="284" fontSize="8.5" fill="#fff" opacity=".75" letterSpacing="1.2" fontFamily="Inter,sans-serif">{(m.langs?.[0] || m.lang).toUpperCase()}  ·  {m.genres[0].toUpperCase()}</text>
+    </svg>
+  )
+}
 export default function Poster({ m }) {
-  if (m.img) return <img className="art" src={m.img} alt="" loading="lazy" />
+  const src = m.poster || m.img, [bad, setBad] = useState(false)
+  useEffect(() => setBad(false), [src])
+  if (src && !bad) return <img className="art rimg" src={src} alt={`${m.title} poster`} loading="lazy" onError={() => setBad(true)} />
+  if (!ART[m.id]) return <Fallback m={m} />
   const [a, b] = m.bg.match(/#[0-9a-f]{6}/gi), id = 'g' + m.id
   return (
     <svg className="art" viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -86,4 +110,10 @@ export default function Poster({ m }) {
       <rect y="170" width="200" height="130" fill={`url(#${id}f)`} />
     </svg>
   )
+}
+// wide cinematic image for the details page (falls back to the poster)
+export function Backdrop({ m }) {
+  const [bad, setBad] = useState(false)
+  useEffect(() => setBad(false), [m.backdrop])
+  return m.backdrop && !bad ? <img className="art" src={m.backdrop} alt="" onError={() => setBad(true)} /> : <Poster m={m} />
 }

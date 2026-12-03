@@ -11,6 +11,7 @@ export async function api(path, opts = {}) {
     body: opts.body ? JSON.stringify(opts.body) : undefined,
   })
   const data = await r.json().catch(() => ({}))
+  if (r.status === 401 && localStorage.getItem('cb_token')) window.dispatchEvent(new Event('cb-unauth'))
   if (!r.ok) throw Object.assign(new Error(data.error || 'Request failed'), { status: r.status, data })
   return data
 }

@@ -11,14 +11,14 @@ export default function Insights() {
   const { events, setEvents } = useApp(); const a = analyze(events)
   return (
     <div className="wrap">
-      <h1>Your viewing insights</h1>
+      <h1 className="metal">Your viewing insights</h1>
       <p className="dim">Built from your activity in this app: {a.total} events tracked.</p>
       <div className="chips"><button className="btn" onClick={() => { const d = demoEvents(); setEvents(d); api('/events', { method: 'PUT', body: { events: d } }).catch(() => {}) }}>Load demo activity</button><button className="btn alt" onClick={() => { setEvents([]); api('/events', { method: 'PUT', body: { events: [] } }).catch(() => {}) }}>Clear activity</button></div>
       <div className="panel"><h3>Your journey</h3>
         <div className="journey">{STAGES.map((s, i) => <span key={s} className={i <= a.reached ? 'step on' : 'step'}>{stageLabel(s)}</span>)}</div>
       </div>
       <div className="two eq">
-        <div className="panel"><h3>Booking intent</h3><div className="meter"><i style={{ width: a.intent + '%' }} /></div><p><b>{a.intentLabel}</b> · {a.intent}% of the booking journey reached</p></div>
+        <div className="panel"><h3>Booking intent</h3><div className="meter"><i style={{ width: a.intent + '%' }} /></div><p className="big">{a.intent}%</p><p><b>{a.intentLabel}</b> · of the booking journey reached</p></div>
         <div className="panel"><h3>Movie-interest summary</h3><p>{a.summary}</p></div>
       </div>
       <h2>Recommended for you</h2>
