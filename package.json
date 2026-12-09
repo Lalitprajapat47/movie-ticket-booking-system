@@ -1,11 +1,24 @@
 {
   "name": "cinebook",
   "private": true,
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "install:all": "npm --prefix frontend install && npm --prefix backend install && npm install",
     "dev": "concurrently -n web,api \"npm --prefix frontend run dev\" \"npm --prefix backend start\"",
     "build": "npm --prefix frontend run build",
     "start": "npm --prefix backend start"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^18.0.10",
+    "express": "^4.19.2",
+    "express-async-errors": "^3.1.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.24.11",
+    "vite": "^8.4.2"
   },
   "devDependencies": {
     "concurrently": "^9.0.1"
