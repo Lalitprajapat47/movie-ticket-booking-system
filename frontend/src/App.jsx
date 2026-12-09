@@ -4,6 +4,7 @@ import { useApp } from './store.jsx'
 import { CITIES } from './data'
 import Auth from './pages/Auth.jsx'
 import SearchBox from './components/SearchBox.jsx'
+import { BrandMark, BrandLogo } from './components/Logo.jsx'
 import Home from './pages/Home.jsx'
 import Listing from './pages/Listing.jsx'
 import Details from './pages/Details.jsx'
@@ -22,13 +23,14 @@ const P = {
   ticket: 'M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-3a2 2 0 0 0 0-4zM14 6v12',
   news: 'M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM9 8h6M9 12h6M9 16h4',
   info: 'M12 11v6M12 7.5v.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z',
+  pin: 'M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10zM12 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
 }
 const NAV = [['/', 'Home', 'home'], ['/movies', 'Movies', 'film'], ['/showtimes', 'Shows', 'clock', 1], ['/insights', 'For You', 'spark'], ['/tickets', 'Tickets', 'ticket'], ['/news', 'News', 'news'], ['/about', 'About', 'info', 1]]
 
 function Rail() {
   return (
     <aside className="rail" aria-label="Main navigation">
-      <Link to="/" className="mark" aria-label="CineBook home">C</Link>
+      <Link to="/" className="mark" aria-label="CineBook home"><BrandMark size={44} decorative /></Link>
       {NAV.map(([to, l, ic, hide]) => (
         <NavLink key={to} to={to} end={to === '/'} className={'ri' + (hide ? ' mo-hide' : '')} title={l}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d={P[ic]} /></svg>{l}
@@ -43,10 +45,10 @@ function Top() {
   const from = { from: loc.pathname + loc.search }
   return (
     <header className="top">
-      <Link to="/" className={'logo' + (loc.pathname === '/' ? ' logo-on' : '')}>Cine<b>Book</b></Link>
+      <Link to="/" className={'logo' + (loc.pathname === '/' ? ' logo-on' : '')}><BrandLogo size={30} /></Link>
       {loc.pathname !== '/' && <SearchBox />}
       <div className="topr">
-        <button className="citybtn" onClick={() => setOpen(true)}>📍 {city}</button>
+        <button className="citybtn" onClick={() => setOpen(true)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={P.pin} /></svg>{city}</button>
         {user ? <div className="usr"><span>Hi, {user.name.split(' ')[0]}</span><button className="btn sm alt" onClick={() => { logout(); nav('/') }}>Sign out</button></div>
           : <div className="usr"><button className="btn sm alt" onClick={() => nav('/login', { state: from })}>Sign in</button><button className="btn sm" onClick={() => nav('/signup', { state: from })}>Sign up</button></div>}
       </div>
@@ -62,7 +64,7 @@ function Top() {
 const Footer = () => (
   <footer className="ftr">
     <div className="fin">
-      <div><b className="flogo">CineBook</b><p>Book movie tickets in a few taps. Pick your city, your seat, your story.</p></div>
+      <div><Link to="/" className="flogo"><BrandLogo size={36} large /></Link><p>Book movie tickets in a few taps. Pick your city, your seat, your story.</p></div>
       <div><h4>Explore</h4><Link to="/movies">Movies</Link><Link to="/showtimes">Showtimes</Link><Link to="/tickets">My Tickets</Link></div>
       <div><h4>Company</h4><Link to="/about">About us</Link><Link to="/news">News &amp; Blog</Link><Link to="/insights">Recommendations</Link></div>
     </div>
