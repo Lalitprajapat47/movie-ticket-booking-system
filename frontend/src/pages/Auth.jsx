@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { api } from '../api.js'
 import { useApp } from '../store.jsx'
+import { BrandMark, BrandLogo } from '../components/Logo.jsx'
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 export default function Auth({ mode }) {
   const { user, login } = useApp(); const nav = useNavigate(); const loc = useLocation()
@@ -21,12 +22,12 @@ export default function Auth({ mode }) {
       const body = reg ? { name: f.name.trim(), email: f.email.trim(), password: f.password } : { email: f.email.trim(), password: f.password }
       login(await api(`/auth/${reg ? 'register' : 'login'}`, { method: 'POST', body }))
       nav(from, { replace: true })
-    } catch (x) { setErr(x.status ? x.message : 'Cannot reach the server. Start the backend: cd backend → npm start') }
+    } catch (x) { setErr(x.status ? x.message : 'Cannot reach the server right now. Please try again in a moment.') }
     setBusy(false)
   }
   return (
     <div className="authpage">
-      <div className="aleft"><span className="ghost" aria-hidden="true">C</span><h2 className="sweep">{reg ? 'Your seat is waiting.' : 'Welcome back to the dark.'}</h2><p>Book tickets, pick your seats and get recommendations that learn what you love.</p></div>
+      <div className="aleft"><BrandMark size={240} className="aghost" decorative /><div style={{ marginBottom: 24 }}><BrandLogo size={34} /></div><h2 className="sweep">{reg ? 'Your seat is waiting.' : 'Welcome back to the dark.'}</h2><p>Book tickets, pick your seats and get recommendations that learn what you love.</p></div>
       <div className="aright"><form className="authbox" onSubmit={submit} noValidate>
         <h1>{reg ? 'Create your account' : 'Welcome back'}</h1>
         <p className="dim" style={{ margin: 0 }}>{reg ? 'Sign up to book tickets and get personal recommendations.' : 'Sign in to book tickets and see your bookings.'}</p>
