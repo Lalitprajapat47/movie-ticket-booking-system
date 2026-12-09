@@ -135,10 +135,10 @@ export default function Booking() {
     return (
       <div className="wrap done" style={{ '--glow': glow(m) }}>
         <div className="steps" aria-label="Progress" style={{ justifyContent: 'center' }}>
-          <span>1 · Choose seats</span><span>2 · Pay</span><span className="on">3 · Ticket</span>
+          <span>1. Choose seats</span><span>2. Pay</span><span className="on">3. Ticket</span>
         </div>
         <div className="tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 13l4 4L19 7" /></svg></div>
-        <h1 className="metal">You're going to the movies!</h1>
+        <h1>You're going to the movies!</h1>
         <p className="dim">Your booking is confirmed. Show this ticket at the cinema.</p>
         <div className="tix"><Stub t={done} onPrint={() => window.print()} /></div>
         <button className="btn" onClick={() => nav('/tickets')}>View all tickets</button>
@@ -152,12 +152,12 @@ export default function Booking() {
   return (
     <div className="wrap" style={{ '--glow': glow(m) }}>
       <div className="steps" aria-label="Progress">
-        <span className={need > 0 ? 'on' : ''}>1 · Choose seats</span>
-        <span className={need === 0 ? 'on' : ''}>2 · Pay</span>
-        <span>3 · Ticket</span>
+        <span className={need > 0 ? 'on' : ''}>1. Choose seats</span>
+        <span className={need === 0 ? 'on' : ''}>2. Pay</span>
+        <span>3. Ticket</span>
       </div>
-      <h1 className="metal">{m.title}</h1>
-      <p className="dim">{cin.name} · {dp.wd}, {dp.dd} {dp.mon} · {time} · {fmt}</p>
+      <h1>{m.title}</h1>
+      <p className="dim">{cin.name} — {dp.wd}, {dp.dd} {dp.mon} — {time} ({fmt})</p>
       <div className="bk">
         <div className="hall">
           <div className="toolbar">
@@ -203,7 +203,7 @@ export default function Booking() {
             <span><i /> Available</span>
             <span><i className="s" /> Selected</span>
             <span><i className="t" /> Booked</span>
-            <span>Silver ₹150 · Gold ₹250 · Premium ₹400</span>
+            <span>Silver ₹150 / Gold ₹250 / Premium ₹400</span>
           </div>
         </div>
 

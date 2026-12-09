@@ -12,9 +12,9 @@ export default function Stub({ t, onCancel, onPrint, cancelling }) {
         <div className="tbrand"><BrandMark size={18} decorative /><span>CINEBOOK PASS</span></div>
         <h3>{t.title}</h3>
         <p>{t.cinema}, {t.city}</p>
-        <p>{p.wd}, {p.dd} {p.mon} · {t.time} · {t.fmt}</p>
+        <p>{p.wd}, {p.dd} {p.mon} — {t.time} ({t.fmt})</p>
         <div className="seatsl">{t.seats.map(s => <b key={s}>{s}</b>)}</div>
-        <p>₹{t.total} · {t.pay}{t.coupon ? ` · ${t.coupon}` : ''}</p>
+        <p>₹{t.total} — {t.pay}{t.coupon ? ` (${t.coupon})` : ''}</p>
       </div>
       <div className="tstub">
         <div className="qr" aria-hidden="true">{bits(t.id).map((b, i) => <i key={i} className={b ? '' : 'o'} />)}</div>

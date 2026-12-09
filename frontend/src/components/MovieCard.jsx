@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom'
 import Poster from './Poster.jsx'
-import { glow, langLabel } from '../data'
+import { langLabel } from '../data'
+
 export default function MovieCard({ m, match }) {
   const now = m.status === 'now'
   return (
-    <div className="mc" style={{ '--glow': glow(m) }}>
+    <div className="mc">
       <Link to={`/movie/${m.id}`} className="card" aria-label={`${m.title} details`}>
         <div className="poster" style={{ background: m.bg }}>
           <Poster m={m} />
@@ -14,13 +15,14 @@ export default function MovieCard({ m, match }) {
         </div>
       </Link>
       <div className="ci">
-        <h3>{m.title}</h3>
-        <p>{m.genres.slice(0, 3).join(' · ')}</p>
-        <p>{langLabel(m)}</p>
-        <p className="mm">{m.release && <span>{m.release}</span>}{m.dur && <span>{m.dur}</span>}{m.rating > 0 && <span>★ {m.rating}</span>}</p>
+        <h3><Link to={`/movie/${m.id}`}>{m.title}</Link></h3>
+        <p>{m.genres.slice(0, 2).join(' / ')} — {langLabel(m)}</p>
+        <p className="mm">{m.dur && <span>{m.dur}</span>}{m.release && <span>{m.release}</span>}</p>
         <div className="cacts">
-          <Link className="btn sm alt" to={`/movie/${m.id}`}>View Details</Link>
-          {now ? <Link className="btn sm" to={`/showtimes/${m.id}`}>Book Tickets</Link> : <span className="btn sm alt off" aria-disabled="true">Coming soon</span>}
+          {now
+            ? <Link className="btn white sm" to={`/showtimes/${m.id}`}>Book Seats</Link>
+            : <Link className="btn alt sm" to={`/movie/${m.id}`}>Coming Soon</Link>}
+          <Link className="btn alt sm" to={`/movie/${m.id}`}>Details</Link>
         </div>
       </div>
     </div>

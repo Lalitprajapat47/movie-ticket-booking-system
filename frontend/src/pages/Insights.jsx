@@ -17,7 +17,7 @@ export default function Insights() {
 
   return (
     <div className="wrap">
-      <h1 className="metal">Your viewing insights</h1>
+      <h1>Your viewing insights</h1>
       <p className="dim">Built from your activity in this app: {a.total} events tracked.</p>
       <div className="chips">
         <button className="btn" onClick={() => { const d = demoEvents(); setEvents(d); api('/events', { method: 'PUT', body: { events: d } }).catch(() => {}) }}>Load demo activity</button>

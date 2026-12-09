@@ -70,34 +70,38 @@ export default function Details() {
     <div style={{ '--glow': glow(m) }}>
       <section className="mhero">
         <div className="bgart" style={{ background: m.bg }}><Backdrop m={m} /></div>
+        <div className="mhero-scrim" aria-hidden="true" />
         <div className="mh">
           <div className="mposter" style={{ background: m.bg }}><Poster m={m} /><span className="pt">{m.title}</span></div>
-          <div>
-            <span className="eyebrow">{m.status === 'now' ? 'Now showing' : 'Coming soon'}</span>
-            <h1 className="sweep">{m.title}</h1>
-            <div className="meta">
+          <div className="minfo">
+            <div className="kicker">{m.status === 'now' ? 'Now showing' : 'Coming soon'}</div>
+            <h1>{m.title}</h1>
+            <div className="hmeta">
               {mt && <span className="match">{mt}% Match</span>}
-              {m.rating > 0 ? <span>★ {m.rating}/10</span> : m.release ? <span>Releases {m.release}</span> : null}
+              {m.release && <span>{m.release}</span>}
               {m.cert && <span className="pill">{m.cert}</span>}
-              <span className="pill">{m.lang}</span>
-              <span>{m.dur}</span>
-              <span className="pill">{m.formats.at(-1)}</span>
+              {m.dur && <span>{m.dur}</span>}
+              <span className="pill">{m.formats.join(' / ')}</span>
             </div>
-            <p className="syn">{m.syn}</p>
-            <div className="acts">
-              <button className="btn" onClick={() => { setTrailer(true); track('trailer', { movieId: m.id }) }}><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>Watch trailer</button>
-              {m.status === 'now' && <a className="btn alt" href="#shows">Book tickets</a>}
-              <button className={saved ? 'rbtn on' : 'rbtn'} aria-pressed={saved} aria-label={saved ? 'Remove from watchlist' : 'Add to watchlist'} title={saved ? 'In watchlist' : 'Add to watchlist'} onClick={() => toggleWatchlist(m.id)}>{saved ? '✓' : '+'}</button>
+            <div className="hacts" style={{ margin: '18px 0 22px' }}>
+              {m.status === 'now' && <a className="btn white" href="#shows">Book Tickets</a>}
+              <button className="btn alt" onClick={() => { setTrailer(true); track('trailer', { movieId: m.id }) }}>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+                Watch Trailer
+              </button>
+              <button className={saved ? 'rbtn on' : 'rbtn'} aria-pressed={saved} aria-label={saved ? 'Remove from watchlist' : 'Add to watchlist'} title={saved ? 'In My List' : 'Add to My List'} onClick={() => toggleWatchlist(m.id)}>{saved ? '✓' : '+'}</button>
               <button className={liked ? 'rbtn on' : 'rbtn'} aria-pressed={liked} aria-label={liked ? 'Unlike' : 'Like'} title={liked ? 'Liked' : 'Like'} onClick={() => toggleLike(m.id)}>♥</button>
             </div>
+            <div className="msplit">
+              <p className="syn">{m.syn}</p>
+              <dl className="facts">
+                {m.director && <div><dt>Director:</dt><dd>{m.director}</dd></div>}
+                <div><dt>Cast:</dt><dd>{m.cast.join(', ')}</dd></div>
+                <div><dt>Genres:</dt><dd>{m.genres.join(', ')}</dd></div>
+                <div><dt>Languages:</dt><dd>{m.langs.join(', ')}</dd></div>
+              </dl>
+            </div>
           </div>
-          <dl className="facts">
-            {m.director && <div><dt>Director</dt><dd>{m.director}</dd></div>}
-            <div><dt>Cast</dt><dd>{m.cast.join(', ')}</dd></div>
-            <div><dt>Genres</dt><dd>{m.genres.join(', ')}</dd></div>
-            <div><dt>Languages</dt><dd>{m.langs.join(', ')}</dd></div>
-            <div><dt>Formats</dt><dd>{m.formats.join(', ')}</dd></div>
-          </dl>
         </div>
       </section>
 
@@ -107,12 +111,12 @@ export default function Details() {
             <div className="player" style={{ background: m.bg }} onClick={e => e.stopPropagation()}>
               <div className="pbg" aria-hidden="true"><Backdrop m={m} /></div>
               <div className="pin">
-                <span className="eyebrow">Official Preview</span>
+                <div className="kicker" style={{ marginBottom: 8 }}>Official Preview</div>
                 <h3>{m.title}</h3>
-                <p className="dim">{m.genres.join(' · ')} · {m.dur}{m.cert ? ` · ${m.cert}` : ''}</p>
+                <p className="dim">{m.genres.join(' / ')} — {m.dur}{m.cert ? ` (${m.cert})` : ''}</p>
                 <p style={{ margin: '14px 0 22px', color: '#e5e5ef' }}>{m.syn}</p>
-                <div className="acts" style={{ justifyContent: 'center' }}>
-                  {m.status === 'now' && <Link className="btn" to={`/showtimes/${m.id}`} onClick={() => setTrailer(false)}>Book tickets</Link>}
+                <div className="hacts" style={{ justifyContent: 'center' }}>
+                  {m.status === 'now' && <Link className="btn white" to={`/showtimes/${m.id}`} onClick={() => setTrailer(false)}>Book Tickets</Link>}
                   <button className="btn alt" onClick={() => setTrailer(false)}>Close</button>
                 </div>
               </div>
@@ -128,8 +132,8 @@ export default function Details() {
         <div className="gal">
           {['center', 'top', 'bottom'].map((o, i) => (
             <div key={i} style={{ background: m.bg }}>
-              <div className="gz" style={{ transformOrigin: `50% ${o === 'center' ? '50%' : o === 'top' ? '10%' : '90%'}`, transform: `scale(${i ? 1.9 : 1.1})` }}>
-                <Poster m={m} />
+              <div className="gz" style={{ transformOrigin: `50% ${o === 'center' ? '50%' : o === 'top' ? '10%' : '90%'}`, transform: `scale(${i ? 1.7 : 1.08})` }}>
+                {i === 0 ? <Backdrop m={m} /> : <Poster m={m} />}
               </div>
             </div>
           ))}
@@ -138,7 +142,7 @@ export default function Details() {
         <h2>Cast</h2>
         <div className="cast">{m.cast.map(c => <div key={c}><i>{initials(c)}</i>{c.replace('Voices: ', '')}</div>)}</div>
 
-        <h2>Reviews <span className="dim" style={{ fontSize: '1rem', fontWeight: 400 }}>· ★ {avg} from {allReviews.length} viewers</span></h2>
+        <h2>Reviews <span className="dim" style={{ fontSize: '1rem', fontWeight: 400 }}>— ★ {avg} ({allReviews.length} reviews)</span></h2>
         <div className="panel" style={{ marginBottom: 16 }}>
           {user ? (
             <form className="rform" onSubmit={submitReview}>
@@ -150,13 +154,13 @@ export default function Details() {
               </div>
               <div className="rrow">
                 <input value={comment} onChange={e => setComment(e.target.value)} placeholder={`Share your thoughts on ${m.title}…`} maxLength={500} aria-label="Write a review" />
-                <button className="btn sm" disabled={rBusy}>{rBusy ? 'Saving…' : 'Post review'}</button>
+                <button className="btn white sm" disabled={rBusy}>{rBusy ? 'Saving…' : 'Post Review'}</button>
               </div>
               {rMsg && <p className="note" style={{ margin: '6px 0 0' }}>{rMsg}</p>}
             </form>
           ) : (
             <p className="dim" style={{ margin: 0 }}>
-              <Link to="/login" state={{ from: loc.pathname }} style={{ color: 'var(--ac)', fontWeight: 600 }}>Sign in</Link> to post your review.
+              <Link to="/login" state={{ from: loc.pathname }} style={{ color: '#fff', fontWeight: 600 }}>Sign in</Link> to post your review.
             </p>
           )}
         </div>

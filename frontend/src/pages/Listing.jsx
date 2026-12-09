@@ -65,7 +65,7 @@ export default function Listing() {
   return (
     <div className="wrap">
       <p className="crumb">Home › Movies</p>
-      <h1 className="metal">Movies in {city}</h1>
+      <h1>Movies in {city}</h1>
       <div className="lay">
         <aside className="side panel">
           <div className="fh"><h3>Filters</h3><button className="lnk" onClick={clear}>Clear all</button></div>

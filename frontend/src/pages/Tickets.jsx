@@ -24,7 +24,7 @@ export default function Tickets() {
 
   return (
     <div className="wrap">
-      <h1 className="metal">My tickets</h1>
+      <h1>My tickets</h1>
       {err && <p className="err" role="alert">{err}</p>}
       {tickets.length === 0
         ? <p className="empty">No bookings yet. <Link to="/movies" style={{ color: 'var(--ac)' }}>Find a movie</Link> to book your first ticket.</p>

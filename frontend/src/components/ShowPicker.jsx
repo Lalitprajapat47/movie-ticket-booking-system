@@ -15,7 +15,7 @@ export default function ShowPicker({ movie }) {
         <button key={x.key} role="tab" aria-selected={d === x.key} className={d === x.key ? 'dcard on' : 'dcard'} onClick={() => setD(x.key)}><small>{k === 0 ? 'Today' : p.wd}</small><b>{p.dd}</b><small>{p.mon}</small></button>) })}</div>
       {cin.map(c => (
         <div className="cin" key={c.id}>
-          <div><h4>{c.name}</h4><p className="sub">{c.city} · Dolby Atmos · Recliners</p></div>
+          <div><h4>{c.name}</h4><p className="sub">{c.city} — Dolby Atmos, Recliners</p></div>
           <div className="chips">{shows.map(s => (
             <button key={s.t} className="show" onClick={() => {
               track('cinema', { movieId: movie.id, cinema: c.name }); track('showtime', { movieId: movie.id, time: s.t, fmt: s.f })
