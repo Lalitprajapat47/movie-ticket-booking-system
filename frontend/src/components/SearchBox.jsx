@@ -26,7 +26,7 @@ export default function SearchBox({ className = 'hsearch', placeholder = 'Search
     <form ref={box} className={className} onSubmit={submit} role="search">
       <input value={q} onChange={e => { setQ(e.target.value); setOpen(true); setCur(-1) }} onFocus={() => setOpen(true)} onKeyDown={key}
         placeholder={placeholder} aria-label="Search movies" role="combobox" aria-expanded={open && !!t} aria-controls="sb-list" autoComplete="off" />
-      {button || <button aria-label="Search">⌕</button>}
+      {button || <button aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg></button>}
       {open && t && (
         <ul id="sb-list" className="sbl" role="listbox">
           {hits.map((m, i) => (
