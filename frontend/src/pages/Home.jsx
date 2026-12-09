@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import MovieCard from '../components/MovieCard.jsx'
-import Poster from '../components/Poster.jsx'
+import Poster, { Backdrop } from '../components/Poster.jsx'
 import SearchBox from '../components/SearchBox.jsx'
 import QuickBook from '../components/QuickBook.jsx'
 import { MOVIES, GENRES, OFFERS, LANGS, glow, sortMovies, langLabel } from '../data'
@@ -20,7 +20,7 @@ export default function Home() {
   const match = matchScores(events)
   const now = MOVIES.filter(m => m.status === 'now'), up = MOVIES.filter(m => m.status === 'upcoming')
   const top = [...now].sort(sortMovies), slides = top.slice(0, 4), s = slides[i]
-  useEffect(() => { const t = setTimeout(() => setI(x => (x + 1) % slides.length), 4500); return () => clearTimeout(t) }, [i])
+  useEffect(() => { if (slides.length < 2) return; const t = setTimeout(() => setI(x => (x + 1) % slides.length), 4500); return () => clearTimeout(t) }, [i, slides.length])
   return (<>
     <section className="hero" style={{ '--glow': glow(s) }}>
       <span className="ghost" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
@@ -49,7 +49,7 @@ export default function Home() {
       <section><div className="rh"><h2>Explore by genre</h2></div>
         <div className="gen">{GENRES.map(g => <Link key={g} className="gt" style={{ '--g': GC[g] || '#8b5cf6' }} to={`/movies?genre=${g}`} onClick={() => track('genre', { genre: g })}>{g}</Link>)}</div></section>
       <section><div className="rh"><h2>Featured</h2></div>
-        <div className="feat">{top.slice(0, 3).map(m => <Link key={m.id} to={`/movie/${m.id}`} className="fcard" style={{ background: m.bg }}><h3>{m.title}</h3><p>{m.syn}</p>{m.rating > 0 && <b>★ {m.rating}</b>}</Link>)}</div></section>
+        <div className="feat">{top.slice(0, 3).map(m => <Link key={m.id} to={`/movie/${m.id}`} className="fcard" style={{ background: m.bg }}><div className="fcbg" aria-hidden="true"><Backdrop m={m} /></div><h3>{m.title}</h3><p>{m.syn}</p>{m.rating > 0 && <b>★ {m.rating}</b>}</Link>)}</div></section>
       <section><div className="rh"><h2>Offers for you</h2></div>
         <div className="feat">{OFFERS.map(o => <div key={o.code} className="offer cpn"><b>{o.t}</b><p>{o.d}</p><code>{o.code}</code></div>)}</div></section>
     </div>
