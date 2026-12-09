@@ -12,7 +12,7 @@ export function analyze(ev) {
     if (e.type === 'genre') bump(genres, e.genre, 2)
     if (e.type === 'search' && e.q) { const q = e.q.toLowerCase(); MOVIES.forEach(m => { if (m.title.toLowerCase().includes(q) || m.genres.some(x => x.toLowerCase().includes(q))) m.genres.forEach(x => bump(genres, x)) }) }
     if (e.type === 'cinema') bump(cinemas, e.cinema)
-    if (e.type === 'showtime') { bump(slots, bucket(e.time)); bump(fmts, e.fmt, 2) }
+    if (e.type === 'showtime') { if (e.time) bump(slots, bucket(e.time)); bump(fmts, e.fmt, 2) }
     const m = e.movieId && byId(e.movieId), w = W[e.type]
     if (m && w) { m.genres.forEach(x => bump(genres, x, w)); bump(langs, m.lang, w); bump(movies, m.title, w); seen.add(m.id); if (e.type === 'booking') booked.add(m.id) }
     if (m && e.type === 'view') m.formats.forEach(f => bump(fmts, f, 0.2))

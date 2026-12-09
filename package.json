@@ -3,7 +3,11 @@
   "private": true,
   "scripts": {
     "install:all": "npm --prefix frontend install && npm --prefix backend install && npm install",
-    "dev": "concurrently -n web,api \"npm --prefix frontend run dev\" \"npm --prefix backend start\""
+    "dev": "concurrently -n web,api \"npm --prefix frontend run dev\" \"npm --prefix backend start\"",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix backend start"
   },
-  "devDependencies": { "concurrently": "^9.0.1" }
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
 }
